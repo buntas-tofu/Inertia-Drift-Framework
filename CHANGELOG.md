@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The status rule accepts a bold status line.** A report-shaped file whose
+  status line is written in bold, `**Status:**` or `__Status:__`, no longer
+  draws the "report-shaped file without a Status: line" warning. A plain
+  `Status:` line still counts, and the status line must still start its line.
+
 ## [2.1.0] - 2026-10-25
 
 Tag `v2.1.0` is verified at `be12b3406ff863ff3da4d7d69e9ed3ae7f221721`.

@@ -173,7 +173,8 @@ def check_status_lines(path, text, findings):
     report_shapes = ("VERIFICATION", "PROCESS", "OUTPUTS", "RECAP",
                      "REVIEW", "FINDINGS", "REPORT", "ASSESSMENT")
     if any(shape in path.name.upper() for shape in report_shapes):
-        if not re.search(r"^Status\s*:", text, re.MULTILINE):
+        # A bold status line, **Status:** or __Status:__, counts as well.
+        if not re.search(r"^(?:\*\*|__)?Status(?:\*\*|__)?\s*:", text, re.MULTILINE):
             findings.append(Finding(
                 "warning", "status", str(path),
                 "report-shaped file without a Status: line"))
